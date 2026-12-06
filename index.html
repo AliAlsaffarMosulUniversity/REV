@@ -40,20 +40,12 @@ th{background:#eef2f8}
 </div>
 
 <div class="card">
-<h2>2) بيانات الكتاب</h2>
-<div class="row">
-<label>تاريخ الكتاب<input type="text" id="date"></label>
-<label>مدة إنجاز التقييم<input type="text" id="deadline" value="أسبوع"></label>
-</div>
-</div>
-
-<div class="card">
-<h2>3) المعاينة</h2>
+<h2>2) المعاينة</h2>
 <div id="prev" class="hint">لم يتم رفع ملف بعد.</div>
 </div>
 
 <div class="card">
-<h2>4) إصدار الكتب</h2>
+<h2>3) إصدار الكتب</h2>
 <button id="zipBtn" disabled>ملف لكل مقيم (ZIP)</button>
 <button id="oneBtn" disabled>ملف واحد لجميع الكتب</button>
 <div id="msg"></div>
@@ -103,7 +95,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const clean=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
 
-(function(){const n=new Date();$("date").value=n.getDate()+" /"+(n.getMonth()+1)+"/ "+n.getFullYear();})();
 
 function msg(t,c){const m=$("msg");m.textContent=t;m.className=c||"";}
 
@@ -136,7 +127,7 @@ function render(){
 }
 
 function fill(xml,r,idx){
-  const map={NAME:r.name,TITLE:r.title,DEADLINE:clean($("deadline").value)||"أسبوع",DATE:clean($("date").value)};
+  const map={NAME:r.name,TITLE:r.title,DEADLINE:"أسبوع",DATE:"23 /11/ 2026"};
   return xml.replace(/\{\{DID\}\}/g,String(100+(idx||0))).replace(/\{\{(NAME|TITLE|DEADLINE|DATE)\}\}/g,(_,k)=>esc(map[k]));
 }
 const safe=s=>s.replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim().slice(0,60);
