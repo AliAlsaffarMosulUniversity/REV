@@ -33,19 +33,29 @@ th{background:#eef2f8}
 <p>اللجنة العلمية للمؤتمر العلمي المحلي — كلية الإدارة والاقتصاد — جامعة الموصل</p></header>
 <main>
 <div class="card">
-<h2>1) ملف Excel</h2>
+<h2>1) عدة مقيمين: ملف Excel</h2>
 <p class="hint">العمود الأول: اللقب العلمي والاسم. العمود الثاني: عنوان البحث. (الصف الأول يُتجاهل تلقائياً إذا كان عناوين أعمدة)</p>
 <input type="file" id="xl" accept=".xlsx,.xls,.csv">
 <br><button class="sec" id="sample">تنزيل نموذج Excel</button>
 </div>
 
 <div class="card">
-<h2>2) المعاينة</h2>
+<h2>أو: كتاب لمقيم منفرد</h2>
+<div class="row">
+<label>اللقب العلمي والاسم<input type="text" id="sName" placeholder="مثال: أ.د. فلان بن فلان"></label>
+<label>عنوان البحث<input type="text" id="sTitle" placeholder="عنوان البحث"></label>
+</div>
+<button id="sBtn">إصدار الكتاب</button>
+<div id="sMsg" style="font-size:14px;margin-top:8px"></div>
+</div>
+
+<div class="card">
+<h2>معاينة ملف Excel</h2>
 <div id="prev" class="hint">لم يتم رفع ملف بعد.</div>
 </div>
 
 <div class="card">
-<h2>3) إصدار الكتب</h2>
+<h2>إصدار كتب ملف Excel</h2>
 <button id="zipBtn" disabled>ملف لكل مقيم (ZIP)</button>
 <button id="oneBtn" disabled>ملف واحد لجميع الكتب</button>
 <div id="msg"></div>
@@ -163,6 +173,17 @@ $("oneBtn").onclick=async()=>{
     dl(await z.generateAsync({type:"blob",compression:"DEFLATE"}),"تكليفات المقيمين - ملف واحد.docx");
     msg("تم إصدار "+rows.length+" كتاباً في ملف واحد.","ok");
   }catch(e){msg("خطأ: "+e.message,"err");}
+};
+
+$("sBtn").onclick=async()=>{
+  const name=clean($("sName").value), title=clean($("sTitle").value), m=$("sMsg");
+  if(!name||!title){m.textContent="أدخل اللقب العلمي والاسم وعنوان البحث.";m.className="err";return;}
+  try{
+    const z=await tpl(), xml=await z.file("word/document.xml").async("string");
+    z.file("word/document.xml",fill(xml,{name,title},0));
+    dl(await z.generateAsync({type:"blob",compression:"DEFLATE"}),"تكليف - "+(safe(name)||"مقيم")+".docx");
+    m.textContent="تم إصدار الكتاب.";m.className="ok";
+  }catch(e){m.textContent="خطأ: "+e.message;m.className="err";}
 };
 </script>
 </body></html>
